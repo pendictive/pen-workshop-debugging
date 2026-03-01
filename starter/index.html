@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Smart Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="logo">
+        <svg class="logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#6366f1"/>
+          <path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        TaskFlow
+      </h1>
+    </div>
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search tasks...">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-icon" id="sortBtn" title="Sort tasks">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h12M3 18h6"/>
+        </svg>
+      </button>
+      <select id="categoryFilter" class="category-select">
+        <option value="all">All Categories</option>
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+        <option value="health">Health</option>
+        <option value="finance">Finance</option>
+        <option value="learning">Learning</option>
+      </select>
+      <span class="task-count" id="taskCount">0 tasks</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="add-task-bar">
+      <input type="text" id="newTaskInput" class="new-task-input" placeholder="What needs to be done?">
+      <select id="newTaskCategory" class="new-task-category">
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+        <option value="health">Health</option>
+        <option value="finance">Finance</option>
+        <option value="learning">Learning</option>
+      </select>
+      <select id="newTaskPriority" class="new-task-priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button class="btn-add" id="addTaskBtn">Add Task</button>
+    </div>
+
+    <div class="task-stats">
+      <div class="stat-card">
+        <span class="stat-number" id="statTotal">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="statActive">0</span>
+        <span class="stat-label">Active</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="statCompleted">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="statOverdue">0</span>
+        <span class="stat-label">Overdue</span>
+      </div>
+    </div>
+
+    <div class="task-list-container" id="taskListContainer">
+      <ul class="task-list" id="taskList"></ul>
+    </div>
+
+    <div class="pagination" id="pagination">
+      <button class="btn-page" id="prevPage" disabled>Previous</button>
+      <span class="page-info" id="pageInfo">Page 1</span>
+      <button class="btn-page" id="nextPage">Next</button>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal" id="editModal">
+      <div class="modal-header">
+        <h2>Edit Task</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="editTaskTitle">Title</label>
+        <input type="text" id="editTaskTitle" class="modal-input">
+        <label for="editTaskCategory">Category</label>
+        <select id="editTaskCategory" class="modal-select">
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="health">Health</option>
+          <option value="finance">Finance</option>
+          <option value="learning">Learning</option>
+        </select>
+        <label for="editTaskPriority">Priority</label>
+        <select id="editTaskPriority" class="modal-select">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="editCancel">Cancel</button>
+        <button class="btn-save" id="editSave">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
