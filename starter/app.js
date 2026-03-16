@@ -547,7 +547,7 @@
 
   // --- Init ---
   function init() {
-    // BUG #3: Generate 500 tasks to create large DOM
+    // NOTE: 500 tasks to stress-test the app
     state.tasks = generateTasks(500);
     setupEventListeners();
     renderTasks();

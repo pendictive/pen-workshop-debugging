@@ -29,13 +29,13 @@
    */
 
   /*
-   * FIX #12: Replaced unbounded cache with a size-limited LRU cache.
+   * FIX #12: Replaced unbounded cache with a size-limited FIFO cache.
    * WHY: The original apiCache object grew without limit. Every API call added entries
    * (including duplicate metadata entries with timestamps), consuming more and more
    * memory over time. After hundreds of API calls, the cache could hold megabytes of
    * redundant data.
    * WHAT: Implement a simple cache with a maximum size. When the cache is full, delete
-   * the oldest entry before adding a new one. This is a basic LRU (Least Recently Used)
+   * the oldest entry before adding a new one. This is a basic FIFO (First-In-First-Out)
    * eviction strategy.
    */
   const API_CACHE_MAX_SIZE = 50;
